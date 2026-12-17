@@ -309,9 +309,7 @@ The authentication settings are managed by the identity provider organization.
 - Footer text and links moved to the `@repo/ui` translations; see the [Storybook Translations page][sb-translations].
 - Six links are pending: `policies`, `privacy`, `termsConditions`, `dataSubmissionSystem`, `dacoPlatform`, `researchPlatform`.
 - The CIHR logo now links to CIHR, with alt text "Canadian Institutes of Health Research".
-- French text fixed to "soutenue".
 - Unused keys `footer.meta.logoText` and `footer.section.resources` removed.
-- `pages/footer.md` folded into this README; the copied label and link files were deleted.
 - `pages/labels_and_links_structure.json` is kept as a historical snapshot and is not maintained.
 
 
