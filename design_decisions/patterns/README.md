@@ -33,6 +33,7 @@ Throughout this document, you will see HTML structures containing tokens like `{
   - [Authentication Components](#authentication-components)
 - [Components (Atoms)](#components-atoms)
 - [References](#references)
+- [Decision log](#decision-log)
 
 ## Pages
 
@@ -45,7 +46,7 @@ Throughout this document, you will see HTML structures containing tokens like `{
 > For example, Illumina includes the following disclaimer:
 > _For Research Use Only, Not for use in diagnostic procedures (except as specifically noted)_.
 - [ ] ⚠️ 🏗️ Header
-- [ ] ⚠️ 🏗️ Footer
+- [ ] ⚠️ 🏗️ Footer: see [pending links](#pending-links)
 - [ ] ⚠️ 🏗️ User settings
 - [ ] ⚠️ 🏗️ Menu
 
@@ -55,58 +56,13 @@ Throughout this document, you will see HTML structures containing tokens like `{
 ### Footer Template
 [🔗 definition](#footer) 
 
- - The [storybook page for the Footer](https://pan-canadian-genome-library.github.io/pcgl-common-react-components/?path=/story/pcgl-footer--primary) is available to explore the API of the component and the details about the implementation.
-
-
-
-**Visual representation**
-
-This hopefully helps to visualize the elements inside the footer not the actual design.
-
-```mermaid
----
-config:
-  treemap:
-    showValues: false
----
-
-treemap-beta
-"Footer"
-    "Meta Footer"
-        "Terms and conditions": 80
-        "Image Logo": 20
-    "Navigation Links": 100
-    "Services Links": 100
-    "Contextual Links"
-        "Header": 20
-        "Links": 80
-
-```
-
+ - The [Storybook page for the Footer][sb-footer] shows the component API and implementation details.
+ - Every footer label and link, in English and French, is on the [Storybook Translations page][sb-translations].
 
 ### Header Template
 [🔗 definition](#header) 
 
-**Visual representation**
-
-```mermaid
----
-config:
-  treemap:
-    showValues: false
----
-
-treemap-beta
-"Header"
-    "Menu": 20
-    "Link"
-        "Image Logo": 20
-    "Search Bar": 20
-    "Authentication"
-        "CILogon Button": 80
-        "Menu": 20
-
-```
+ - The [Storybook page for the Header][sb-header] shows the component API and implementation details.
 
 ----------------------------------------------
 
@@ -252,12 +208,6 @@ For the account settings, we can organize the elements as follows:
 ### Footer
 Definition of elements inside the footer.
 
-> [!NOTE]
-> _Which elements are mandatory and which are optional?_
->
-> The **meta information** is a MUST.
-> The rest of the elements are optional.
-
 For the elements inside a footer, let's combine our requirements with established best practices, such as the UK Government Design System and Nielsen Norman Group guidelines, which outline what users typically look for in a footer.
 
  - Contextual header and links.
@@ -265,6 +215,28 @@ For the elements inside a footer, let's combine our requirements with establishe
  - Links to our services, Terms and conditions and Contact.
  - Meta information and funding recognition.
  - Platform independent band to include logo or licensing.
+
+Labels and links live in `@repo/ui`; see the [Storybook Translations page][sb-translations] and the [Footer docs][sb-footer].
+
+**Funding acknowledgement assets**
+
+> [!NOTE]
+> [CIHR](mailto:communications@cihr-irsc.gc.ca) provides the asset for the acknowledgement of funding.
+> `fip_wordmark.png`
+> <img src="./pages/fip_wordmark.png" alt="CIHR logo" style="background: white;" />
+
+> [!WARNING]
+> The logo we are using as of October 2026 will likely change in the future.
+> <img src="./pages/cihr_logo_footer.png" alt="CIHR logo" style="background: black;" />
+
+#### Pending links
+These links are not defined yet in `@repo/ui`:
+- `policies`
+- `privacy`
+- `termsConditions`
+- `dataSubmissionSystem`
+- `dacoPlatform`
+- `researchPlatform`
 
 ----------------------------------------------
 
@@ -326,7 +298,19 @@ The authentication settings are managed by the identity provider organization.
 
 ### Internal Documentation
 - [Contribution Guidelines][contrib]
-- [Footer components][footer-data]
+- [Storybook: Translations][sb-translations]
+- [Storybook: Footer][sb-footer]
+- [Storybook: Header][sb-header]
+
+
+## Decision log
+
+### 2026-12-15 Footer
+- Footer text and links moved to the `@repo/ui` translations; see the [Storybook Translations page][sb-translations].
+- Six links are pending: `policies`, `privacy`, `termsConditions`, `dataSubmissionSystem`, `dacoPlatform`, `researchPlatform`.
+- The CIHR logo now links to CIHR, with alt text "Canadian Institutes of Health Research".
+- Unused keys `footer.meta.logoText` and `footer.section.resources` removed.
+- `pages/labels_and_links_structure.json` is kept as a historical snapshot and is not maintained.
 
 
 
@@ -334,6 +318,8 @@ The authentication settings are managed by the identity provider organization.
 [cilogon-device]: https://www.cilogon.org/device
 [cilogon-skin]: https://www.cilogon.org/skins#h.52ndu647pi2y
 [cilogon-config]: https://cilogon.org/skin/config-example.xml
-[footer-data]: ./pages/footer.md
 [menu_options]: ./#
 [search_bar]: ./#
+[sb-translations]: https://pan-canadian-genome-library.github.io/pcgl-common-react-components/?path=/docs/pcgl-translations--docs
+[sb-footer]: https://pan-canadian-genome-library.github.io/pcgl-common-react-components/?path=/docs/pcgl-footer--docs
+[sb-header]: https://pan-canadian-genome-library.github.io/pcgl-common-react-components/?path=/docs/pcgl-header--docs
